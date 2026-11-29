@@ -354,7 +354,7 @@ api.nvim_create_autocmd("CmdwinEnter", {
     group = augroup,
     pattern = "*",
     callback = function()
-        local opts = { buffer = true, silent = true }
+        local opts = { buf = 0, silent = true }
         keymap("n", "q", "<Cmd>q<CR>", opts)
         keymap("n", "<Esc>", "<Cmd>q<CR>", opts)
         keymap("n", "<Esc><Esc>", "<Cmd>q<CR>", opts)
@@ -383,7 +383,7 @@ api.nvim_create_autocmd("FileType", {
     group = augroup,
     pattern = { "cpp", "rust" },
     callback = function()
-        keymap("i", ";", double_semi, { buffer = true, expr = true, silent = true })
+        keymap("i", ";", double_semi, { buf = 0, expr = true, silent = true })
     end,
 })
 
@@ -394,7 +394,7 @@ api.nvim_create_autocmd("FileType", {
     pattern = "help",
     callback = function()
         if vim.bo.readonly then
-            local opts = { buffer = true, silent = true }
+            local opts = { buf = 0, silent = true }
             keymap("n", "J", "<C-]>", opts)
             keymap("n", "K", "<C-t>", opts)
             keymap("n", "u", "<C-u>", opts)
@@ -408,7 +408,7 @@ api.nvim_create_autocmd("FileType", {
     group = augroup,
     pattern = "qf",
     callback = function()
-        local opts = { buffer = true, silent = true }
+        local opts = { buf = 0, silent = true }
         local prefix = fn.getwininfo(api.nvim_get_current_win())[1].loclist == 1 and "l" or "c"
         keymap("n", "q", "<Cmd>" .. prefix .. "close<CR>", opts)
         keymap("n", "j", "<Cmd>" .. prefix .. "next<CR><Cmd>" .. prefix .. "open<CR>", opts)
