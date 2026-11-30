@@ -923,9 +923,9 @@ api.nvim_create_user_command("LspRename", function(opts)
 end, { nargs = "?" })
 api.nvim_create_user_command("LspIncomingCalls", function() telescope_builtin().lsp_incoming_calls() end, {})
 api.nvim_create_user_command("LspOutgoingCalls", function() telescope_builtin().lsp_outgoing_calls() end, {})
-api.nvim_create_user_command("LspDiagnostics", function(opts)
+api.nvim_create_user_command("LspDiagnostics", function(args)
     local opts = { severity_limit = vim.diagnostic.severity.WARN }
-    if opts.bang then
+    if args.bang then
         -- Telescope compares path prefixes, so keep the trailing directory separator.
         opts.root_dir = fn.fnamemodify(project_dir(), ":p")
         opts.workspace = true
