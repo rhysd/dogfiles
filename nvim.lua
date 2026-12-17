@@ -65,6 +65,10 @@ local function pack_add_once(key)
     return true
 end
 
+-- Use Dirvish for directory buffers.
+-- TODO: Migrate to standard dir.lua
+vim.g.loaded_nvim_dir_plugin = 1
+
 vim.pack.add({
     { src = "https://github.com/rhysd/vim-color-spring-night" },
     { src = "https://github.com/rhysd/clever-f.vim" },
