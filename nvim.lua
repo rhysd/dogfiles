@@ -815,11 +815,12 @@ enable_lsp("wgsl_analyzer", {
     },
 })
 
-enable_lsp("ts_ls", {
-    cmd = { "typescript-language-server", "--stdio" },
-    init_options = {
-        hostInfo = "neovim",
-    },
+enable_lsp("tsc", {
+    cmd = function(dispatchers, config)
+        return vim.lsp.rpc.start({ "npx", "--no", "--offline", "tsc", "--lsp", "--stdio" }, dispatchers, {
+            cwd = config.root_dir,
+        })
+    end,
     filetypes = {
         "javascript",
         "javascriptreact",
