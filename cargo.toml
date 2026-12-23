@@ -9,4 +9,5 @@ wc = ["watch", "-x", "check --all-targets --workspace"]
 r = "run"
 rr = "run --release"
 cl = "clippy --all-targets --all-features --workspace"
+clw = "clean --workspace"
 outdated = "upgrade --dry-run --incompatible allow --compatible ignore --verbose"
