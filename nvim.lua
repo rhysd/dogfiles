@@ -193,7 +193,7 @@ api.nvim_create_autocmd("FileType", {
 api.nvim_create_autocmd("TextYankPost", {
     group = augroup,
     callback = function()
-        vim.hl.on_yank({
+        vim.hl.hl_op({
             higroup = "CursorLine",
             timeout = 500,
         })
@@ -736,7 +736,7 @@ local function format_workspace_folders(client)
 
     local names = {}
     for _, folder in ipairs(folders) do
-        local path = folder.uri and vim.uri_to_fname(folder.uri) or folder.name or tostring(folder)
+        local path = folder.uri and vim.uri.to_fname(folder.uri) or folder.name or tostring(folder)
         table.insert(names, path)
     end
     return table.concat(names, ", ")
