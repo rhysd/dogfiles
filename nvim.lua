@@ -4,7 +4,6 @@ local api = vim.api
 local fn = vim.fn
 local keymap = vim.keymap.set
 local cmd = vim.cmd
-local opt = vim.opt
 
 local lazy_plugins = {
     plenary = {
@@ -94,50 +93,50 @@ api.nvim_create_autocmd("PackChanged", {
 cmd("language message C")
 cmd("language time C")
 
-opt.tabstop = 4
-opt.shiftwidth = 4
-opt.softtabstop = 4
-opt.shiftround = true
-opt.expandtab = true
-opt.showmatch = true
-opt.wildmode = { "longest:full", "full" }
-opt.wildoptions = { "pum" }
-opt.scrolloff = 5
-opt.cindent = true
-opt.ignorecase = true
-opt.smartcase = true
-opt.list = true
-opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", extends = "›", precedes = "‹", eol = "↲" }
-opt.formatoptions:remove({ "r", "o" })
-opt.nrformats:remove({ "octal" })
-opt.clipboard = "unnamed"
-opt.virtualedit = "block"
-opt.fileformats = { "unix", "dos", "mac" }
-opt.showcmd = false
-opt.showcmdloc = "statusline"
-opt.completeopt = { "menuone", "menu", "noselect" }
-opt.winborder = "rounded"
-opt.langmenu = "none"
-opt.cmdheight = 1
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-opt.foldlevel = 99
-opt.whichwrap:append("h,l")
-opt.history = 100
-opt.updatetime = 3000
-opt.swapfile = true
-opt.shortmess:append("I")
-opt.guicursor = {
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+vim.o.shiftround = true
+vim.o.expandtab = true
+vim.o.showmatch = true
+vim.o.wildmode = { "longest:full", "full" }
+vim.o.wildoptions = { "pum" }
+vim.o.scrolloff = 5
+vim.o.cindent = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.list = true
+vim.o.listchars = { tab = "» ", trail = "·", nbsp = "␣", extends = "›", precedes = "‹", eol = "↲" }
+vim.opt.formatoptions:remove("ro")
+vim.opt.nrformats:remove("octal")
+vim.o.clipboard = "unnamed"
+vim.o.virtualedit = "block"
+vim.o.fileformats = { "unix", "dos", "mac" }
+vim.o.showcmd = false
+vim.o.showcmdloc = "statusline"
+vim.o.completeopt = { "menuone", "menu", "noselect" }
+vim.o.winborder = "rounded"
+vim.o.langmenu = "none"
+vim.o.cmdheight = 1
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldlevel = 99
+vim.opt.whichwrap:append("h,l")
+vim.o.history = 100
+vim.o.updatetime = 3000
+vim.o.swapfile = true
+vim.opt.shortmess:append("I")
+vim.o.guicursor = {
     "n-v-c-sm:block",
     "i-ci-ve:ver25",
     "r-cr-o:hor20",
 }
-opt.undofile = true
-opt.cmdwinheight = 3
-opt.spelllang = { "en", "cjk" }
-opt.breakindent = true
-opt.showbreak = "↪ "
-opt.title = true
+vim.o.undofile = true
+vim.o.cmdwinheight = 3
+vim.o.spelllang = { "en", "cjk" }
+vim.o.breakindent = true
+vim.o.showbreak = "↪ "
+vim.o.title = true
 
 -- cmd.colorscheme("spring-night")
 
@@ -266,7 +265,7 @@ api.nvim_create_user_command("SetIndent", function(opts)
         vim.notify("SetIndent: expected a positive integer smaller than 10000", vim.log.levels.ERROR)
         return
     end
-    local target = opts.bang and vim.opt or vim.opt_local
+    local target = opts.bang and vim.o or vim.bo
     target.tabstop = width
     target.shiftwidth = width
     target.softtabstop = width
@@ -528,12 +527,12 @@ api.nvim_create_autocmd("FileType", {
 })
 
 if fn.has("win32") == 1 then
-    opt.shell = "powershell.exe"
-    opt.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command"
-    opt.shellquote = ""
-    opt.shellxquote = ""
-    opt.shellredir = "2>&1 | Out-File -Encoding UTF8 -LiteralPath '%s'; exit $LastExitCode"
-    opt.shellpipe = "2>&1 | Out-File -Encoding UTF8 -LiteralPath '%s'; exit $LastExitCode"
+    vim.o.shell = "powershell.exe"
+    vim.o.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command"
+    vim.o.shellquote = ""
+    vim.o.shellxquote = ""
+    vim.o.shellredir = "2>&1 | Out-File -Encoding UTF8 -LiteralPath '%s'; exit $LastExitCode"
+    vim.o.shellpipe = "2>&1 | Out-File -Encoding UTF8 -LiteralPath '%s'; exit $LastExitCode"
 end
 
 api.nvim_create_autocmd("TermOpen", {
